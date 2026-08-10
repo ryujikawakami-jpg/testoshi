@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>推しコレクション — JavaScript発展サンプル</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}:root{--bg:#0b0c14;--surface:#13141f;--border:rgba(255,255,255,0.08);--accent:#7c6dfa;--accent2:#00c9a7;--warn:#ff6b6b;--text:#f0f0f8;--muted:rgba(240,240,248,0.5)}
+    body{background:var(--bg);color:var(--text);font-family:'Noto Sans JP',sans-serif;min-height:100vh;overflow-x:hidden}
+    header{padding:60px 48px 40px;text-align:center;border-bottom:1px solid var(--border)}
+    .badge{display:inline-block;background:rgba(124,109,250,0.15);border:1px solid rgba(124,109,250,0.3);color:var(--accent);font-size:12px;padding:5px 14px;border-radius:100px;margin-bottom:20px;letter-spacing:.06em}
+    h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.04em;background:linear-gradient(135deg,#fff,var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+    .subtitle{color:var(--muted);font-size:15px}
+    main{max-width:1100px;margin:0 auto;padding:40px 24px 80px}
+    .search-bar{position:relative;margin-bottom:28px}
+    .search-input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 48px 14px 20px;font-size:15px;font-family:inherit;color:var(--text);outline:none;transition:border-color .2s}
+    .search-input:focus{border-color:var(--accent)}
+    .search-input::placeholder{color:var(--muted)}
+    .search-hint{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12px;letter-spacing:.08em;pointer-events:none}
+    .search-count{color:var(--muted);font-size:13px;margin-bottom:20px;min-height:20px}
+    .tab-bar{display:flex;gap:4px;margin-bottom:32px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:6px;width:fit-content}
+    .tab{background:transparent;border:none;color:var(--muted);padding:8px 18px;border-radius:8px;cursor:pointer;font-size:14px;font-family:inherit;transition:all .2s}
+    .tab:hover{color:var(--text);background:rgba(255,255,255,0.05)}
+    .tab.active{background:var(--accent);color:white}
+    #item-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+    .item-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;transition:all .25s ease;position:relative;overflow:hidden}
+    .item-card:hover{border-color:rgba(124,109,250,0.35);transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.4)}
+    .item-card.favorited{border-color:rgba(255,214,0,0.4)}
+    .item-card.favorited::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#ffd700,#ff6b6b)}
+    .fav-btn{position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--muted)}
+    .fav-btn:hover{background:rgba(255,214,0,0.1);border-color:rgba(255,214,0,0.4);color:#ffd700;transform:scale(1.1)}
+    .item-card.favorited .fav-btn{color:#ffd700;background:rgba(255,214,0,0.1);border-color:rgba(255,214,0,0.4)}
+    .item-emoji{font-size:40px;display:block;margin-bottom:14px}
+    .item-title{font-size:19px;font-weight:600;margin-bottom:8px;padding-right:44px}
+    .item-description{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:18px}
+    .item-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent2);font-size:13px;text-decoration:none;border:1px solid rgba(0,201,167,0.3);padding:5px 13px;border-radius:6px;transition:all .2s}
+    .item-link:hover{background:rgba(0,201,167,0.1)}
+    .empty-state{grid-column:1/-1;text-align:center;padding:64px;color:var(--muted)}
+    .empty-state p:first-child{font-size:40px;margin-bottom:16px}
+    .reaction-section{margin-top:64px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:56px 48px;text-align:center}
+    .reaction-section h2{font-size:24px;font-weight:700;margin-bottom:8px}
+    .reaction-section p{color:var(--muted);font-size:14px;margin-bottom:12px}
+    .persist-note{font-size:12px;color:var(--accent2);margin-bottom:32px}
+    .reaction-row{display:flex;align-items:center;justify-content:center;gap:24px}
+    #reaction-btn{background:linear-gradient(135deg,var(--warn),#ff9a3c);color:white;border:none;padding:16px 40px;border-radius:100px;font-size:22px;cursor:pointer;font-family:inherit;font-weight:700;box-shadow:0 8px 28px rgba(255,107,107,0.35);transition:all .15s;position:relative;overflow:hidden}
+    #reaction-btn:hover{transform:scale(1.06);box-shadow:0 12px 36px rgba(255,107,107,0.5)}
+    #reaction-btn:active{transform:scale(0.96)}
+    .count-display{font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;background:linear-gradient(135deg,var(--warn),#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+    .count-label{color:var(--muted);font-size:12px;margin-top:4px}
+    .reset-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 18px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px;transition:all .2s}
+    .reset-btn:hover{border-color:rgba(255,255,255,0.2);color:var(--text)}
+    #toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface);border:1px solid var(--border);color:var(--text);padding:12px 24px;border-radius:100px;font-size:14px;font-weight:600;box-shadow:0 8px 32px rgba(0,0,0,0.5);transition:transform .3s ease,opacity .3s ease;opacity:0;z-index:1000;white-space:nowrap}
+    #toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+    .keyboard-hints{display:flex;justify-content:center;gap:16px;margin-top:24px;flex-wrap:wrap}
+    .kbd{background:rgba(255,255,255,0.06);border:1px solid var(--border);color:var(--muted);font-size:12px;padding:4px 10px;border-radius:6px;letter-spacing:.04em}
+    .confetti{position:fixed;pointer-events:none;z-index:9999;border-radius:2px;animation:confettiFall linear forwards}
+    @keyframes confettiFall{0%{opacity:1;transform:translateY(0) rotate(0deg)}100%{opacity:0;transform:translateY(100vh) rotate(720deg)}}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .item-card{animation:fadeIn .3s ease both}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">⚡ JavaScript 発展サンプル</div>
+    <h1>推しコレクション</h1>
+    <p class="subtitle">Session 3 の JS でここまでできます</p>
+  </header>
+  <main>
+    <div class="search-bar">
+      <input class="search-input" id="search" type="text" placeholder="🔍  タイトルや説明で検索..." autocomplete="off">
+      <span class="search-hint">/ で検索</span>
+    </div>
+    <p class="search-count" id="search-count"></p>
+    <div class="tab-bar">
+      <button class="tab active" data-category="all">すべて</button>
+      <button class="tab" data-category="音楽">音楽</button>
+      <button class="tab" data-category="映画">映画</button>
+      <button class="tab" data-category="場所">場所</button>
+    </div>
+    <div id="item-list"></div>
+    <div class="reaction-section">
+      <h2>このコレクション、どうでした？</h2>
+      <p>❤️ ボタンを連打すると...</p>
+      <p class="persist-note">✨ カウントはリロードしても消えません（localStorage に保存）</p>
+      <div class="reaction-row">
+        <div><div class="count-display" id="count">0</div><div class="count-label">いいね！</div></div>
+        <button id="reaction-btn" type="button">❤️</button>
+        <button class="reset-btn" id="reset-btn" type="button">リセット</button>
+      </div>
+    </div>
+    <div class="keyboard-hints">
+      <span class="kbd">/ → 検索フォーカス</span>
+      <span class="kbd">Esc → 検索クリア</span>
+      <span class="kbd">★ → お気に入りトグル</span>
+      <span class="kbd">❤️ 連打 → 🎉 コンフェッティ</span>
+    </div>
+  </main>
+  <div id="toast"></div>
+  <script>
+    const items=[{id:1,title:"Kind of Blue",category:"音楽",description:"Miles Davis の名盤。モード・ジャズの金字塔。",emoji:"🎵",link:"https://example.com"},{id:2,title:"ロスト・イン・トランスレーション",category:"映画",description:"東京の夜の孤独と繋がり。言語を超えた美しい映画。",emoji:"🎬",link:"https://example.com"},{id:3,title:"屋久島",category:"場所",description:"縄文杉まで往復10時間。忘れられないトレッキング。",emoji:"🏔️",link:"https://example.com"},{id:4,title:"Human Nature",category:"音楽",description:"Michael Jackson の隠れた名曲。イントロのシンセが最高。",emoji:"🎷",link:"https://example.com"},{id:5,title:"ブレードランナー 2049",category:"映画",description:"映像が別格。AIと人間の境界を問う哲学的SF映画。",emoji:"🤖",link:"https://example.com"},{id:6,title:"京都・哲学の道",category:"場所",description:"桜の季節の朝6時。誰もいない小道を歩いた記憶は一生もの。",emoji:"🌸",link:"https://example.com"}];
+    let activeCategory='all',searchQuery='',favorites=JSON.parse(localStorage.getItem('oshi_favorites')||'[]'),count=parseInt(localStorage.getItem('oshi_count')||'0',10);
+    updateCountDisplay(count,false);
+    function renderItems(){const c=document.querySelector('#item-list');let f=items.filter(i=>{const mc=activeCategory==='all'||i.category===activeCategory;const ms=searchQuery===''||i.title.includes(searchQuery)||i.description.includes(searchQuery);return mc&&ms});f.sort((a,b)=>(favorites.includes(a.id)?0:1)-(favorites.includes(b.id)?0:1));document.querySelector('#search-count').textContent=searchQuery?`「${searchQuery}」の検索結果：${f.length} 件`:'';c.innerHTML='';if(f.length===0){c.innerHTML=`<div class="empty-state"><p>🔍</p><p>「${searchQuery}」に一致するアイテムが見つかりません</p></div>`;return}f.forEach((item,i)=>{const isFav=favorites.includes(item.id);const card=document.createElement('div');card.className=`item-card ${isFav?'favorited':''}`;card.style.animationDelay=`${i*0.05}s`;card.innerHTML=`<button class="fav-btn" data-id="${item.id}">${isFav?'★':'☆'}</button><span class="item-emoji">${item.emoji}</span><h3 class="item-title">${item.title}</h3><p class="item-description">${item.description}</p><a class="item-link" href="${item.link}" target="_blank">詳しく見る</a>`;c.appendChild(card)});c.querySelectorAll('.fav-btn').forEach(btn=>{btn.addEventListener('click',e=>{e.preventDefault();toggleFavorite(parseInt(btn.dataset.id,10))})})}
+    function toggleFavorite(id){const idx=favorites.indexOf(id);const item=items.find(i=>i.id===id);if(idx===-1){favorites.push(id);showToast(`★ 「${item.title}」をお気に入りに追加しました`)}else{favorites.splice(idx,1);showToast(`☆ 「${item.title}」を外しました`)}localStorage.setItem('oshi_favorites',JSON.stringify(favorites));renderItems()}
+    document.querySelectorAll('.tab').forEach(tab=>{tab.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');activeCategory=tab.dataset.category;renderItems()})});
+    document.querySelector('#search').addEventListener('input',e=>{searchQuery=e.target.value.trim();renderItems()});
+    document.addEventListener('keydown',e=>{const s=document.querySelector('#search');if(e.key==='/'&&document.activeElement!==s){e.preventDefault();s.focus();s.select()}if(e.key==='Escape'&&document.activeElement===s){s.value='';searchQuery='';s.blur();renderItems()}});
+    document.querySelector('#reaction-btn').addEventListener('click',()=>{count++;localStorage.setItem('oshi_count',count);updateCountDisplay(count,true);if(count%5===0){launchConfetti();showToast(`🎉 ${count} いいね！ありがとうございます！`)}});
+    document.querySelector('#reset-btn').addEventListener('click',()=>{count=0;localStorage.setItem('oshi_count',0);updateCountDisplay(0,false);showToast('カウントをリセットしました')});
+    function updateCountDisplay(target,animate){const d=document.querySelector('#count');if(!animate){d.textContent=target;return}const start=parseInt(d.textContent,10)||0;const startTime=performance.now();function step(now){const p=Math.min((now-startTime)/300,1);d.textContent=Math.round(start+(target-start)*p);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+    let toastTimer;function showToast(msg){const t=document.querySelector('#toast');clearTimeout(toastTimer);t.textContent=msg;t.classList.add('show');toastTimer=setTimeout(()=>t.classList.remove('show'),2500)}
+    function launchConfetti(){const colors=['#7c6dfa','#00c9a7','#ff6b6b','#ffd700','#ff9a3c','#ffffff'];const btn=document.querySelector('#reaction-btn');const rect=btn.getBoundingClientRect();for(let i=0;i<60;i++){const el=document.createElement('div');el.className='confetti';const size=Math.random()*10+6;const color=colors[Math.floor(Math.random()*colors.length)];const x=rect.left+rect.width/2+(Math.random()-.5)*300;const dur=Math.random()*1500+800;const delay=Math.random()*300;el.style.cssText=`left:${x}px;top:${rect.top+rect.height/2}px;width:${size}px;height:${size*(Math.random()<.5?1:2.5)}px;background:${color};animation-duration:${dur}ms;animation-delay:${delay}ms;`;document.body.appendChild(el);setTimeout(()=>el.remove(),dur+delay+100)}}
+    renderItems();
+  </script>
+</body>
+</html>

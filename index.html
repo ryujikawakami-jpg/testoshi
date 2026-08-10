@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>kawakami W杯 楽しみです！！</title>
+
+    <!-- ① Webフォントを読み込む（Google Fonts） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- ② 自分で書くCSSファイルを読み込む -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1 id="site-title">サッカー日本代表コレクション</h1>
+    <div class="top-img">
+        <img src="https://img.olympics.com/images/image/private/t_s_16_9_g_auto/t_s_w2440/f_auto/primary/rmrng81pqhf2khn89osq"
+            alt="◯◯の画像">
+        <a href="https://www.olympics.com/ja/news/football-men-japanese-national-team-latest-past-squad-2025"
+            target="_blank">
+            もっと詳しく見る
+        </a>
+    </div>
+    <p class="site-description">サッカー日本代表の魅力を紹介するサイトです。</p>
+    <p class="site-description">好きなものをどんどん追加していきます。</p>
+
+    <!--選手紹介-->
+    <section>
+        <h2>選手紹介</h2>
+        <div class="item-card">
+            <div class="item">
+                <h3 class="item-title">上田綺世</h3>
+                <img src="data:image/webp;base64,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"
+                    alt="選手1の画像">
+                <p>フェイエノールト所属！</p>
+                <p>オランダ得点王！日本人初！</p>
+            </div>
+            <div class="item">
+                <h3 class="item-title">鈴木彩艶</h3>
+                <img src="https://sakanowa.jp/wp-content/uploads/2025/10/DSC04666.jpg" alt="選手2の画像">
+                <p>パルマ所属！</p>
+                <p>マンUからオファーもあった才能あるGKです！</p>
+            </div>
+            <div class="item">
+                <h3 class="item-title">中村敬斗</h3>
+                <img src="https://media.gettyimages.com/id/2280988181/ja/%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF%E3%83%95%E3%82%A9%E3%83%88/arlington-texas-keito-nakamura-of-japan-celebrates-after-scoring-a-goal-to-make-it-1-1.jpg?s=2048x2048&w=gi&k=20&c=HJ6mY1JYKkUZP_9A7RE_z9zJ59zKxcOcTTMUI48-qRE="" alt="
+                    選手2の画像">
+                <p>スタッド・ランス所属！</p>
+                <p>リーグ・アンで活躍するイケメンウィンガー！</p>
+            </div>
+            <div class="item">
+                <h3 class="item-title">久保建英</h3>
+                <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260619-06191011-sph-000-2-view.jpg?pri=l&w=636&h=640&exp=10800"
+                    alt="
+                    選手2の画像">
+                <p>レアルソシエダ所属！</p>
+                <p>左足の神様！</p>
+            </div>
+            <div class="item">
+                <h3 class="item-title">堂安律</h3>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfrQSdTGEVzX0WtNK3nmUD57Iu4gnz9qAb5wkF7q9Uvs13ywMiWDUBSak&s=10"
+                    alt="
+                    選手2の画像">
+                <p>フライブルク所属！</p>
+                <p>シュート力抜群の日本の10番！</p>
+            </div>
+            <div class="item">
+                <h3 class="item-title">南野拓実</h3>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Minamino_asse_asm_2425.png/250px-Minamino_asse_asm_2425.png"
+                    alt="
+                    選手2の画像">
+                <p>モナコ所属！</p>
+                <p>クールな表情に似合わない爆発的なシュート力！</p>
+            </div>
+        </div>
+        <div id="item-list"></div>
+    </section>
+
+    <!-- リアクションフォーム -->
+    <section>
+        <h2>リアクション</h2>
+        <form class="reaction-form">
+            <label>気持ちを選んでね</label><br>
+            <input type="radio" name="reaction" value="Like"> 好き！<br>
+            <input type="radio" name="reaction" value="Neutral"> まあまあ<br>
+            <input type="radio" name="reaction" value="Dislike"> あまり好きじゃない
+            <br>
+            <button type="button" class="submit-btn">送信</button>
+        </form>
+        <p id="form-message"></p>
+        <button id="like-btn" type="button" class="submit-btn">❤️ いいね</button>
+        <span id="like-count">0</span>
+
+    </section>
+    <script src="script.js"></script>
+</body>
+
+</html>

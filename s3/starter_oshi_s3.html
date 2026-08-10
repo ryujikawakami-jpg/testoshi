@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <title>推しコレクション</title>
+
+  <!-- Webフォント（Session 2 で追加したもの） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- 自分で書いたCSS（Session 2 の完成状態） -->
+  <link rel="stylesheet" href="starter_style.css">
+
+  <!--
+    ============================================================
+    コードリテラシーワークショップ Session 3 - JavaScript基礎
+    スターターファイル（S1・S2未参加／ファイル紛失の方向け）
+
+    このファイルは「Session 2 が終わった状態」です。
+    id・class・CSSはすべて設定済み。
+
+    使い方：
+    1. このファイルと style.css を同じフォルダに置く
+    2. 中のテキストと画像URLを自分の推しに書き換える
+    3. script.js は Session 3 の中で一緒に作ります（事前準備不要）
+    ============================================================
+  -->
+</head>
+
+<body>
+
+  <header>
+    <h1 id="site-title">推しコレクション</h1>
+    <p class="site-description">好きなものを集めたサイトです。テーマはなんでもOK！</p>
+  </header>
+
+  <main>
+
+    <!-- セクション①：アイテム一覧 -->
+    <section>
+      <h2>アイテム一覧</h2>
+
+      <!-- アイテムカード1（コピーして増やせます） -->
+      <div class="item-card">
+        <!--
+          画像のsrcを自分の推しの画像URLに変えてください
+          Google画像検索で右クリック→「画像アドレスをコピー」
+        -->
+        <img src="https://placehold.co/400x300/3DB7E4/FFFFFF?text=推しの画像" alt="アイテムの画像">
+        <h3 class="item-title">アイテム名をここに書く</h3>
+        <p class="item-description">
+          このアイテムの説明文を書きます。
+          どんなものか、なぜ好きなのかなどを書いてみましょう。
+        </p>
+        <a href="https://example.com" target="_blank">詳しく見る</a>
+      </div>
+
+      <!-- アイテムカード2 -->
+      <div class="item-card">
+        <img src="https://placehold.co/400x300/50DAB0/FFFFFF?text=推しの画像" alt="アイテムの画像">
+        <h3 class="item-title">アイテム名をここに書く</h3>
+        <p class="item-description">
+          このアイテムの説明文を書きます。
+          好きなことを自由に書いてみましょう。
+        </p>
+        <a href="https://example.com" target="_blank">詳しく見る</a>
+      </div>
+
+    </section>
+
+    <!-- セクション②：リアクションフォーム -->
+    <section>
+      <h2>リアクション</h2>
+      <p>このサイトを見てどう思いましたか？</p>
+
+      <form class="reaction-form">
+
+        <label>
+          <input type="radio" name="reaction" value="like">
+          好き！
+        </label>
+
+        <label>
+          <input type="radio" name="reaction" value="want">
+          気になる
+        </label>
+
+        <label>
+          <input type="radio" name="reaction" value="wow">
+          すごい！
+        </label>
+
+        <!-- Session 3 のハンズオン④で type を "button" に変えます -->
+        <button type="button" class="submit-btn">送る</button>
+
+      </form>
+
+      <p id="form-message"></p>
+      <button id="like-btn" type="button" class="submit-btn">❤️ いいね</button>
+      <span id="like-count">0</span>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 推しコレクション</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>

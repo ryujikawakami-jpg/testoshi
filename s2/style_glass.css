@@ -1,0 +1,34 @@
+/*
+  style_glass.css ｜ グラスモーフィズム
+  ※ backdrop-filter は Chrome / Safari / Edge が対応
+*/
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; font-family: 'Noto Sans JP', -apple-system, sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%); color: white; overflow-x: hidden; position: relative; }
+body::before, body::after { content: ''; position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.55; pointer-events: none; z-index: 0; }
+body::before { width: 600px; height: 600px; background: radial-gradient(circle, #e040fb 0%, transparent 70%); top: -200px; right: -200px; animation: float1 8s ease-in-out infinite; }
+body::after  { width: 500px; height: 500px; background: radial-gradient(circle, #00b4d8 0%, transparent 70%); bottom: -200px; left: -150px; animation: float2 10s ease-in-out infinite; }
+@keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-50px,80px)} }
+@keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,-60px)} }
+header { position: relative; z-index: 1; padding: 100px 48px 60px; text-align: center; }
+#site-title { font-size: clamp(40px, 6vw, 72px); font-weight: 700; letter-spacing: -0.03em; text-shadow: 0 0 40px rgba(255,255,255,0.25); margin-bottom: 16px; }
+.site-description { color: rgba(255,255,255,0.6); font-size: 16px; }
+main { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+.tab-bar { display: flex; gap: 8px; margin-bottom: 48px; background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 8px; width: fit-content; }
+.tab { background: transparent; border: none; color: rgba(255,255,255,0.55); padding: 10px 24px; border-radius: 10px; cursor: pointer; font-size: 14px; font-family: inherit; letter-spacing: 0.02em; transition: all 0.2s; }
+.tab:hover { color: white; background: rgba(255,255,255,0.08); }
+.tab.active { background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.2); }
+#item-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.item-card { background: rgba(255,255,255,0.08); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 32px; transition: all 0.3s ease; }
+.item-card:hover { background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.28); transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,0.3); }
+.item-emoji { font-size: 44px; display: block; margin-bottom: 20px; filter: drop-shadow(0 4px 12px rgba(255,255,255,0.25)); }
+.item-title { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+.item-description { color: rgba(255,255,255,0.55); font-size: 14px; line-height: 1.7; margin-bottom: 24px; }
+.item-link { display: inline-block; color: white; font-size: 13px; text-decoration: none; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); padding: 8px 18px; border-radius: 100px; transition: all 0.2s; }
+.item-link:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.38); }
+section:last-of-type { margin-top: 64px; background: rgba(255,255,255,0.06); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 64px 48px; text-align: center; }
+section h2 { font-size: 28px; font-weight: 600; margin-bottom: 10px; }
+section p  { color: rgba(255,255,255,0.55); font-size: 15px; margin-bottom: 36px; }
+.reaction-form { display: flex; justify-content: center; }
+.submit-btn { background: linear-gradient(135deg, rgba(224,64,251,0.65), rgba(0,180,216,0.65)); backdrop-filter: blur(12px); color: white; border: 1px solid rgba(255,255,255,0.25); padding: 16px 40px; border-radius: 100px; font-size: 18px; cursor: pointer; font-family: inherit; font-weight: 600; transition: all 0.2s; }
+.submit-btn:hover { transform: scale(1.06); background: linear-gradient(135deg, rgba(224,64,251,0.9), rgba(0,180,216,0.9)); box-shadow: 0 8px 32px rgba(0,180,216,0.35); }
+footer { position: relative; z-index: 1; text-align: center; padding: 48px; border-top: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.3); font-size: 13px; }
